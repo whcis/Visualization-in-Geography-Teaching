@@ -1,0 +1,1708 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="人教版高中地理互动实验。从热力环流建出三圈环流，探究气压带和风带如何影响典型气候，并用东亚季风比较海陆热力差异的作用。">
+  <title>从三圈环流到典型气候成因｜大气环流实验室</title>
+  <style>
+    :root {
+      --navy: #101e2b;
+      --ink: #152931;
+      --muted: #52676b;
+      --teal: #08766d;
+      --orange: #a24e13;
+      --line: #dbe3db;
+      --paper: #f4f6f0;
+      --white: #fffefa;
+      --radius: 20px;
+      --font: "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+      --mono: "Cascadia Mono", "SFMono-Regular", Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 86px; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.65 var(--font); }
+    a { color: var(--teal); text-underline-offset: .22em; }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    button:disabled { cursor: default; }
+    :focus-visible { outline: 3px solid #df8d3e; outline-offset: 3px; }
+    [hidden] { display: none !important; }
+    p, h1, h2, h3 { margin: 0; }
+    h2 { font-size: clamp(1.55rem, 3.3vw, 2.75rem); line-height: 1.2; letter-spacing: -.038em; }
+    h3 { font-size: 1rem; line-height: 1.4; }
+    .shell { width: min(1240px, calc(100% - 64px)); margin-inline: auto; }
+    .skip-link { position: fixed; z-index: 10; left: 12px; top: 10px; background: var(--white); padding: 8px 16px; transform: translateY(-160%); }
+    .skip-link:focus { transform: translateY(0); }
+    .site-header { border-bottom: 1px solid var(--line); background: var(--paper); }
+    .site-header .shell { display: flex; align-items: center; justify-content: space-between; min-height: 69px; gap: 16px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; color: var(--ink); text-decoration: none; font-weight: 750; letter-spacing: .015em; white-space: nowrap; }
+    .brand-icon { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #d6e9dd; color: #176057; }
+    .brand-icon span { display: block; width: 18px; height: 18px; border: 1.5px solid currentColor; border-radius: 50%; position: relative; }
+    .brand-icon span::before { content: ""; position: absolute; inset: -1.5px 4px; border: 1px solid currentColor; border-radius: 50%; }
+    .brand-icon span::after { content: ""; position: absolute; top: 50%; left: 0; width: 100%; border-top: 1px solid currentColor; }
+    .top-links { display: flex; align-items: center; gap: clamp(15px, 3vw, 33px); }
+    .top-links a { padding-block: 10px; text-decoration: none; font-size: .92rem; font-weight: 600; color: var(--muted); }
+    .top-links a:hover, .top-links a[aria-current] { color: var(--teal); text-decoration: underline; }
+    .curriculum { font-size: .82rem; font-weight: 650; color: var(--muted); white-space: nowrap; }
+    .hero { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 35px; padding: 39px 0 32px; }
+    .kicker { display: flex; align-items: center; gap: 8px; color: var(--teal); font-weight: 750; font-size: .84rem; letter-spacing: .065em; }
+    .kicker::before { content: ""; width: 18px; border-top: 2px solid currentColor; }
+    h1 { margin-top: 7px; font-size: clamp(2.5rem, 5.1vw, 4.8rem); line-height: 1.08; letter-spacing: -.062em; text-wrap: balance; }
+    h1 span { color: var(--teal); }
+    .hero p:not(.kicker) { margin-top: 14px; color: var(--muted); font-size: clamp(.94rem, 1.6vw, 1.13rem); }
+    .hero-meta { max-width: 220px; border-left: 1px solid #b9c9bf; padding: 8px 0 8px 16px; color: var(--muted); font-size: .85rem; }
+    .hero-meta strong { color: var(--ink); font-weight: 680; display: block; }
+    details summary { cursor: pointer; }
+    .warmup { border: 1px solid var(--line); background: #edf2e9; border-radius: 13px; margin-bottom: 23px; }
+    .warmup summary { padding: 11px 16px; display: flex; align-items: center; gap: 12px; list-style: none; min-height: 48px; }
+    summary::-webkit-details-marker { display: none; }
+    .summary-plus { display: grid; place-items: center; border: 1px solid #b9d3c6; background: #e0eee2; color: var(--teal); width: 25px; height: 25px; border-radius: 50%; font-size: 1rem; font-weight: 750; flex: none; }
+    .summary-plus::before { content: "+"; }
+    details[open] > summary .summary-plus::before { content: "−"; }
+    .summary-title { font-weight: 750; }
+    .summary-sub { color: var(--muted); font-size: .86rem; }
+    .warm-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(250px, 1fr); align-items: center; gap: 25px; border-top: 1px solid var(--line); padding: 18px 20px 20px; }
+    .warm-help { font-size: .93rem; color: var(--muted); margin-bottom: 14px; }
+    .warm-observation { color: var(--ink); font-weight: 620; margin-top: 13px; font-size: .95rem; }
+    .warm-model { min-width: 0; overflow: hidden; border: 1px solid #c1d6ce; border-radius: 14px; background: #e8f6f4; }
+    .warm-model[data-time="night"] { background: #17334a; }
+    .warm-model svg { display: block; width: 100%; height: auto; }
+    .warm-model text { font-family: var(--font); font-size: 17px; font-weight: 650; fill: #203e49; }
+    .warm-model[data-time="night"] .warm-sky text { fill: #f0f8fb; }
+    .warm-model .warm-mild { fill: #bbdcec; }
+    .warm-model .warm-heated { fill: #ffcf92; }
+    .warm-flow { stroke: #20766e; stroke-width: 4; stroke-linecap: round; fill: none; }
+    .warm-model[data-time="night"] .warm-flow { stroke: #91e4d7; }
+    .warm-model[data-playing][data-step="1"] .warm-flow,
+    .warm-model[data-playing][data-step="2"] .warm-flow { stroke-dasharray: 10 6; animation: warm-air 0.75s linear infinite; }
+    @keyframes warm-air { to { stroke-dashoffset: -16; } }
+    @media (prefers-reduced-motion: reduce) {
+      .warm-model[data-playing] .warm-flow { animation: none !important; }
+    }
+    .warm-model .warm-dot { fill: #ee922f; stroke: #fff4da; stroke-width: 1.5; }
+    .warm-steps { margin: 11px 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
+    .warm-steps li { color: var(--muted); background: #f5f8f2; border: 1px solid var(--line); border-radius: 8px; padding: 4px 8px; font-size: .83rem; }
+    .warm-steps li[aria-current] { background: #d8eee4; border-color: var(--teal); color: #07564e; font-weight: 700; }
+    .warm-controls { display: flex; flex-wrap: wrap; gap: 6px; }
+    .warm-controls [aria-pressed="true"] { background: #d8eee4; border-color: var(--teal); }
+    .button { display: inline-flex; justify-content: center; align-items: center; gap: 7px; min-height: 43px; border: 1px solid #b6c9bd; background: var(--white); border-radius: 8px; color: var(--ink); font-weight: 680; padding: 6px 12px; text-decoration: none; }
+    .button:hover { background: #edf6ec; border-color: #83a49b; }
+    .button:disabled { opacity: .55; }
+    .primary { background: var(--teal); border-color: var(--teal); color: white; }
+    .primary:hover { background: #065d56; border-color: #065d56; }
+    .stage { overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) minmax(310px, 344px); border: 1px solid #223f4f; border-radius: var(--radius); color: #eef6ef; background: #122431; box-shadow: 0 16px 40px #18332818; }
+    .stage-main { display: grid; grid-template-rows: auto minmax(0,1fr) auto; min-width: 0; background: #0d1c2b; position: relative; }
+    .stage-top, .stage-bottom { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 10px; padding: 13px 17px; z-index: 1; }
+    .stage-top { border-bottom: 1px solid #36505c; }
+    .stage-bottom { border-top: 1px solid #36505c; }
+    .stage-top h2 { font-size: 1.05rem; letter-spacing: .01em; line-height: 1.4; }
+    .globe-frame { position: relative; overflow: hidden; height: clamp(410px, 40vw, 505px); }
+    #globe-canvas { width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; outline-offset: -5px; }
+    #globe-canvas:active { cursor: grabbing; }
+    .segmented { display: inline-flex; gap: 3px; padding: 3px; border-radius: 9px; background: #1c3141; }
+    .dark-button { color: #edf5f0; border: 1px solid #425d66; background: #172b3b; }
+    .dark-button:not(:disabled):hover { color: #fff; background: #294455; border-color: #86aaab; }
+    .segmented button { border: 0; border-radius: 6px; background: transparent; color: #c0d2d2; font-size: .82rem; min-height: 37px; padding: 4px 8px; }
+    .segmented button:disabled { opacity: .55; }
+    .segmented button:hover { background: #284253; }
+    .segmented button[aria-pressed="true"] { color: #e9fff2; background: #375462; font-weight: 750; }
+    .camera-help { color: #b6cece; font-size: .82rem; }
+    .camera-controls { display: flex; align-items: center; gap: 6px; }
+    .camera-controls button { min-width: 42px; min-height: 42px; padding-inline: 8px; font-size: .85rem; }
+    .camera-controls button.symbol { font: 650 1.25rem/1 var(--font); }
+    .stage-sidebar { min-width: 0; border-left: 1px solid #37535e; background: #162c39; display: flex; flex-direction: column; padding: 23px 21px 18px; gap: 17px; }
+    .stage-sidebar .kicker { color: #83dfc1; }
+    .stage-sidebar h2 { font-size: 2rem; letter-spacing: -.05em; }
+    .model-switch { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; padding: 9px 12px; min-height: 54px; color: #edf8f4; background: #1d3946; border: 1px solid #466470; border-radius: 9px; font-weight: 680; text-align: left; }
+    .model-switch:hover { border-color: #92ded0; }
+    .switch-ui { width: 37px; height: 21px; border-radius: 25px; background: #466371; position: relative; flex: none; }
+    .switch-ui::after { content: ""; position: absolute; width: 15px; height: 15px; top: 3px; left: 3px; background: #e5f4ed; border-radius: 50%; }
+    .model-switch[aria-pressed="true"] .switch-ui { background: #21806f; }
+    .model-switch[aria-pressed="true"] .switch-ui::after { left: 19px; }
+    .stage-explanation { border-radius: 9px; border: 1px solid #3b5e65; border-left: 3px solid #76dbb9; background: #1a3542; padding: 10px 11px; min-height: 90px; }
+    .stage-explanation h3 { color: #d0ffeb; }
+    .stage-explanation p { margin-top: 5px; color: #d2e5e2; font-size: .86rem; line-height: 1.55; }
+    .model-stages { display: grid; gap: 0; }
+    .model-stage { display: flex; align-items: center; gap: 10px; min-height: 35px; background: transparent; color: #c2d7d5; border: 0; border-radius: 6px; padding: 5px 7px; text-align: left; font-size: .88rem; }
+    .model-stage::before { content: ""; width: 9px; height: 9px; border-radius: 50%; border: 1px solid #90acae; flex: none; }
+    .model-stage:hover { background: #254455; }
+    .model-stage[aria-current], .model-stage[aria-pressed="true"], .model-stage.is-current { color: #c6ffea; font-weight: 700; background: #244553; }
+    .model-stage[aria-current]::before, .model-stage[aria-pressed="true"]::before, .model-stage.is-current::before { background: #8ce2bd; border-color: #8ce2bd; }
+    .stage-actions { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 5px; }
+    .stage-actions button { min-height: 42px; font-size: .79rem; padding: 3px; }
+    progress { appearance: none; display: block; width: 100%; height: 5px; background: #395967; border: 0; border-radius: 8px; overflow: hidden; }
+    progress::-webkit-progress-bar { background: #395967; }
+    progress::-webkit-progress-value { background: #86e1c5; }
+    progress::-moz-progress-bar { background: #86e1c5; }
+    .progress-area { display: grid; gap: 10px; margin-top: auto; }
+    .legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 17px; font-size: .81rem; color: var(--muted); padding: 12px 4px 0; }
+    .legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #10958e; }
+    .legend .dry { background: #d67a38; }
+    .plain-details { padding-top: 10px; color: var(--muted); font-size: .86rem; }
+    .plain-details summary { color: var(--teal); min-height: 36px; width: fit-content; font-weight: 670; }
+    .plain-details p { max-width: 62ch; padding-bottom: 10px; }
+    .study-section { margin-top: 67px; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 18px; }
+    .section-head .kicker { margin-bottom: 6px; }
+    .section-head > p { max-width: 29ch; color: var(--muted); font-size: .93rem; }
+    .surface { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); }
+    .atlas { overflow: hidden; }
+    .atlas-top { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(254px, .85fr); align-items: center; gap: 20px; padding: 21px 24px 17px; border-bottom: 1px solid var(--line); }
+    .month-title { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; font-weight: 750; }
+    #month-display { font: 750 1.4rem/1 var(--mono), var(--font); color: var(--teal); white-space: nowrap; }
+    .month-range { width: 100%; display: block; margin: 4px 0 0; min-height: 37px; accent-color: var(--teal); cursor: ew-resize; }
+    .month-ticks { display: flex; justify-content: space-between; text-align: center; font-size: .78rem; color: var(--muted); }
+    #season-direction { color: var(--muted); font-size: .89rem; }
+    .observatory { display: grid; gap: 6px; }
+    .observatory label { font-size: .91rem; font-weight: 750; }
+    .observatory select { padding: 7px 9px; min-height: 42px; border: 1px solid #b6c9bd; background: #f6f8f2; border-radius: 8px; color: var(--ink); width: 100%; }
+    .atlas-chart { padding: 18px 22px 7px; }
+    .atlas-data { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 15px; padding: 14px 22px 22px; }
+    .data-box { min-width: 0; background: #f0f5ed; border: 1px solid #d9e4d8; border-radius: 12px; padding: 13px 15px; }
+    .data-box h3 { margin-bottom: 6px; }
+    .mode-layout { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 17px; align-items: start; }
+    .climate-surface, .climate-explain { min-width: 0; padding: 16px 19px; }
+    .climate-explain { min-height: 220px; }
+    #climate-types { margin-top: 14px; }
+    .climate-scope { margin-top: 9px; color: var(--muted); font-size: .84rem; }
+    #monsoon-panel:not(:empty) { margin-top: 16px; }
+    .path-section { margin-top: 56px; padding-bottom: 20px; }
+    .path-details { border: 1px solid var(--line); border-radius: 13px; background: #edf2e9; }
+    .path-details > summary { padding: 12px 15px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; list-style: none; }
+    .path-details summary small { color: var(--muted); }
+    .path-links { list-style: none; padding: 0 15px 14px; margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+    .path-links a { font-size: .88rem; padding: 8px 11px; border: 1px solid #b9cdbd; border-radius: 8px; display: block; text-decoration: none; color: var(--ink); }
+    .path-links a:hover, .path-links a[aria-current] { background: #dcece0; border-color: #8eb5a2; color: #07594f; }
+    .path-trigger { position: sticky; z-index: 2; bottom: 10px; width: fit-content; margin: 10px 0 10px auto; min-height: 44px; padding: 7px 13px; border-radius: 30px; box-shadow: 0 3px 12px #18332818; }
+    .site-footer { border-top: 1px solid var(--line); padding: 15px 0 21px; color: var(--muted); font-size: .82rem; }
+    .site-footer .shell { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: baseline; gap: 7px 25px; }
+    .site-footer a { margin-right: 10px; }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    @media (max-width: 1000px) {
+      .shell { width: min(100% - 38px, 1240px); }
+      .stage { grid-template-columns: minmax(0, 1fr) minmax(275px, 31%); }
+      .stage-sidebar { padding-inline: 15px; }
+      .curriculum { display: none; }
+    }
+    @media (max-width: 730px) {
+      html { scroll-padding-top: 13px; }
+      .shell { width: calc(100% - 26px); }
+      .site-header .shell { min-height: 54px; gap: 8px; }
+      .brand { gap: 7px; font-size: .88rem; }
+      .brand-icon { width: 28px; height: 28px; }
+      .top-links { gap: 10px; }
+      .top-links a { font-size: .79rem; }
+      .top-links a:last-child { display: none; }
+      .hero { display: block; padding: 26px 0 20px; }
+      h1 { font-size: clamp(2.15rem, 7.75vw, 3.5rem); letter-spacing: -.055em; text-wrap: wrap; }
+      h1 span { display: block; }
+      .hero p:not(.kicker) { margin-top: 10px; }
+      .hero-meta { display: none; }
+      .warmup { margin-bottom: 16px; }
+      .warm-grid, .atlas-top, .atlas-data, .mode-layout { grid-template-columns: minmax(0, 1fr); }
+      .warm-grid { padding: 13px; gap: 13px; }
+      .summary-sub { font-size: .77rem; }
+      .stage { grid-template-columns: minmax(0, 1fr); }
+      .stage-top, .stage-bottom { padding-inline: 12px; }
+      .stage-top h2 { font-size: .91rem; }
+      .segmented button { min-height: 42px; }
+      .globe-frame { height: clamp(330px, 86vw, 420px); }
+      .stage-sidebar { border-left: 0; border-top: 1px solid #37535e; gap: 13px; }
+      .stage-sidebar h2 { font-size: 1.63rem; }
+      .model-stages { grid-template-columns: 1fr 1fr; }
+      .model-stage { min-height: 44px; }
+      .stage-actions button, .camera-controls button { min-height: 44px; }
+      .section-head { display: block; margin-bottom: 13px; }
+      .section-head > p { max-width: none; margin-top: 6px; }
+      .study-section { margin-top: 48px; }
+      .atlas-top, .atlas-data { padding: 13px; }
+      .atlas-chart { padding: 12px 10px 3px; }
+      .climate-surface, .climate-explain { padding: 13px; }
+      .path-section { margin-top: 37px; }
+    }
+    @media (max-width: 380px) { .stage-top, .stage-bottom { gap: 5px; } .stage-top h2 { width: 100%; } .summary-sub { display: none; } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    #belt-chart {
+  position: relative;
+  padding: 10px 0 25px;
+}
+
+.ct-belt-track {
+  position: relative;
+  display: flex;
+  min-height: 93px;
+  border: 1px solid #d8dfde;
+  border-radius: 12px;
+}
+
+.ct-band {
+  position: relative;
+  display: grid;
+  flex: 0 0 var(--band-span);
+  min-width: 0;
+  place-content: center;
+  gap: 3px;
+  padding: 5px 2px;
+  border: 1px solid #fff9;
+  border-radius: 0;
+  background: var(--band-color);
+  color: var(--ink, #152833);
+  font: inherit;
+  font-size: clamp(.72rem, 1.13vw, .92rem);
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  cursor: pointer;
+}
+
+.ct-band:first-child { border-radius: 11px 0 0 11px; }
+.ct-band:nth-last-child(3) { border-radius: 0 11px 11px 0; }
+.ct-band[data-tone="low"] { --band-color: #c3e1dc; }
+.ct-band[data-tone="high"] { --band-color: #f6d9af; }
+.ct-band[data-tone="trade"] { --band-color: #f1e7c8; }
+.ct-band[data-tone="west"] { --band-color: #dee9f0; }
+.ct-band[data-tone="east"] { --band-color: #e7e9ec; }
+.ct-band-mark { font-size: 1.05rem; line-height: 1; }
+.ct-band[data-tone="low"] .ct-band-mark { color: #12605c; }
+.ct-band[data-tone="high"] .ct-band-mark { color: #875017; }
+.ct-band:hover { filter: brightness(.96); }
+.ct-band[aria-pressed="true"] { box-shadow: inset 0 0 0 3px var(--teal, #216d63); }
+.ct-band[data-related] { background-image: repeating-linear-gradient(135deg, #20556c18 0 3px, transparent 3px 9px); }
+.ct-band[data-current]::after {
+  position: absolute;
+  right: 14%;
+  bottom: 4px;
+  left: 14%;
+  height: 4px;
+  border-radius: 8px;
+  background: var(--navy, #173849);
+  content: '';
+}
+
+.ct-observation {
+  position: absolute;
+  z-index: 1;
+  top: -6px;
+  bottom: -6px;
+  left: var(--observer-position);
+  width: 2px;
+  background: var(--navy, #173849);
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+.ct-observation::before {
+  position: absolute;
+  top: -3px;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--navy, #173849);
+  content: '';
+  transform: translateX(-50%);
+}
+
+.ct-belt-track { margin-top: 28px; }
+.ct-solar {
+  position: absolute;
+  z-index: 1;
+  left: var(--solar-position);
+  top: -32px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  padding: 1px 7px;
+  border: 1px solid #d9a64e;
+  border-radius: 8px;
+  color: #744302;
+  background: #fff4cf;
+  font-size: .76rem;
+  font-weight: 700;
+  pointer-events: none;
+}
+.ct-solar::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 2px;
+  height: 9px;
+  background: #a76a10;
+}
+.ct-solar-icon { font-size: 1rem; line-height: 1; }
+@media (max-width: 680px) {
+  .ct-belt-track { margin-top: 0; }
+  .ct-solar {
+    inset: var(--solar-position) 0 auto auto;
+    transform: translateY(calc(-100% - 3px));
+  }
+  .ct-solar::after { left: auto; right: 6px; height: 4px; }
+}
+
+.ct-belt-ticks {
+  position: absolute;
+  inset: auto 0 2px;
+  height: 15px;
+  color: var(--muted, #4c5f69);
+  font-size: .72rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.ct-belt-ticks span { position: absolute; left: var(--position); transform: translateX(-50%); white-space: nowrap; }
+.ct-belt-ticks span:first-child { transform: none; }
+.ct-belt-ticks span:last-child { transform: translateX(-100%); }
+
+.ct-belt-card,
+.ct-climate-card,
+.ct-climate-empty,
+.ct-monsoon-card {
+  padding: clamp(16px, 2.4vw, 26px);
+  border: 1px solid #dce3df;
+  border-radius: 16px;
+  background: #fff;
+  color: var(--ink, #152833);
+}
+
+.ct-belt-card { border-inline-start: 4px solid var(--teal, #216d63); }
+.ct-belt-card[data-tone="high"] { border-inline-start-color: var(--orange, #a96319); }
+.ct-belt-card p,
+.ct-monsoon-card p { margin: .8rem 0 0; }
+
+.ct-detail-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px 14px;
+}
+
+.ct-detail-heading h3,
+.ct-detail-heading strong { margin: 0; color: var(--navy, #173849); font-size: clamp(1.12rem, 1.6vw, 1.4rem); }
+.ct-detail-heading > span {
+  padding: 3px 8px;
+  border-radius: 5px;
+  background: #edf4f1;
+  color: #24534d;
+  font-size: .78rem;
+  font-weight: 650;
+}
+
+.ct-attributes {
+  display: grid;
+  grid-template-columns: auto minmax(135px, 1fr) auto;
+  gap: 10px 18px;
+  margin: 13px 0 0;
+}
+
+.ct-attributes > div { border-top: 1px solid #e9eeec; padding-top: 8px; }
+.ct-attributes dt { color: var(--muted, #4c5f69); font-size: .76rem; }
+.ct-attributes dd { margin: 2px 0 0; font-weight: 650; }
+
+#controller-readout,
+#season-comparison > div {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 3px 10px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  background: #edf4f1;
+  color: #2e5a54;
+  font-size: .82rem;
+}
+
+#controller-readout strong,
+#season-comparison strong { color: var(--ink, #152833); font-size: .99rem; }
+#season-comparison { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+#season-comparison > div { background: #f2f5f4; }
+
+#climate-plot {
+  --axis-width: 44px;
+  padding: 12px 12px 12px 2px;
+  border: 1px solid #dce3df;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.ct-plot-headings,
+.ct-plot-body { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; margin-inline-start: var(--axis-width); }
+.ct-plot-headings { margin-bottom: 8px; color: var(--muted, #4c5f69); font-size: .78rem; font-weight: 700; text-align: center; }
+.ct-plot-body { position: relative; min-height: clamp(330px, 32vw, 440px); }
+.ct-plot-axis { position: absolute; top: 0; right: 100%; bottom: 0; width: var(--axis-width); color: var(--muted, #4c5f69); text-align: right; font-size: .66rem; }
+.ct-plot-axis span { position: absolute; z-index: 1; top: var(--position); right: 5px; transform: translateY(-50%); }
+.ct-plot-axis span::after {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 4px);
+  width: 8px;
+  border-top: 1px solid #a6b4b9;
+  content: '';
+}
+
+.ct-plot-lane {
+  position: relative;
+  border-radius: 8px;
+  background: linear-gradient(0deg, transparent 49.7%, #a7b8b6 49.7% 50.3%, transparent 50.3%), #eff3f1;
+}
+
+.ct-plot-cell {
+  position: absolute;
+  top: var(--top);
+  right: 2px;
+  left: 2px;
+  min-width: 0;
+  height: var(--span);
+  min-height: 24px;
+  padding: 1px 2px;
+  border: 1px solid #213e481c;
+  border-radius: 5px;
+  background: var(--tone);
+  color: var(--navy, #173849);
+  font: inherit;
+  font-size: clamp(.66rem, 1.1vw, .86rem);
+  font-weight: 700;
+  line-height: 1.1;
+  cursor: pointer;
+}
+
+.ct-plot-cell[aria-pressed="true"] { z-index: 1; border: 2px solid #254f4a; box-shadow: 0 0 0 2px #fff; }
+.ct-plot-cell:hover { filter: brightness(.96); }
+
+#climate-types { display: flex; flex-wrap: wrap; gap: 6px; }
+#climate-types button,
+.ct-climate-actions button,
+.ct-monsoon-controls button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 37px;
+  padding: 4px 9px;
+  border: 1px solid #cbd8d5;
+  border-radius: 7px;
+  background: #fff;
+  color: var(--ink, #152833);
+  font: inherit;
+  font-size: .81rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+#climate-types button span { width: 9px; height: 9px; border: 1px solid #213e4840; border-radius: 2px; background: var(--tone); }
+#climate-types button[aria-pressed="true"],
+.ct-monsoon-controls button[aria-pressed="true"] { border-color: #286057; background: #e4f0eb; color: #16483e; }
+
+.ct-climate-empty { background: #f6f8f6; }
+.ct-climate-empty h3 { margin: 0 0 5px; color: var(--navy, #173849); }
+.ct-climate-empty p { margin: 0; color: var(--muted, #4c5f69); }
+.ct-climate-range { margin: 6px 0 14px; color: var(--muted, #4c5f69); font-size: .86rem; }
+.ct-cause-chain { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.ct-cause-chain li { position: relative; padding: 7px 9px; border-radius: 6px; background: #edf4f1; color: #244944; font-weight: 650; }
+.ct-cause-chain li + li::before { position: absolute; top: -14px; left: 10px; color: #45685e; content: '↓'; font-size: .9rem; line-height: 1; }
+.ct-landscape { margin: 14px 0; font-size: .9rem; }
+.ct-climate-reference { margin: 12px 0; padding-block: 8px; border-block: 1px solid #e3eae6; color: #325c55; font-size: .8rem; }
+.ct-climate-actions, .ct-monsoon-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.ct-climate-actions a { margin: 0 3px; color: #245e55; font-size: .8rem; font-weight: 650; text-underline-offset: 3px; }
+
+#monsoon-panel[hidden] { display: none; }
+.ct-monsoon-track { display: grid; grid-template-columns: minmax(0, 1fr) minmax(65px, .6fr) minmax(0, 1fr); align-items: stretch; gap: 6px; margin-top: 12px; text-align: center; }
+.ct-monsoon-track > div { display: grid; place-content: center; gap: 3px; padding: 8px; border-radius: 8px; background: #f3e5d2; }
+.ct-monsoon-track > div:last-child { background: #e0edf2; }
+.ct-monsoon-track > div > span { font-size: .77rem; color: #415963; }
+.ct-monsoon-track .ct-monsoon-arrow { align-self: center; background: #eef4f2; }
+.ct-monsoon-track .ct-monsoon-arrow span { color: #255d55; font-size: 1.6rem; font-weight: 750; line-height: .9; }
+.ct-monsoon-arrow strong { font-size: .78rem; }
+
+#belt-chart button:focus-visible,
+#climate-plot button:focus-visible,
+#climate-types button:focus-visible,
+#climate-detail button:focus-visible,
+#monsoon-panel button:focus-visible { z-index: 2; outline: 2px solid #163c57; outline-offset: 2px; }
+
+@media (max-width: 680px) {
+  #belt-chart { padding: 0 0 0 42px; }
+  .ct-belt-track { height: 645px; min-height: 0; flex-direction: column; }
+  .ct-band { grid-auto-flow: column; justify-content: start; gap: 9px; padding: 2px 12px; text-align: left; font-size: .81rem; }
+  .ct-band:first-child { border-radius: 11px 11px 0 0; }
+  .ct-band:nth-last-child(3) { border-radius: 0 0 11px 11px; }
+  .ct-band[data-current]::after { top: 16%; right: 4px; bottom: 16%; left: auto; width: 4px; height: auto; }
+  .ct-observation { top: var(--observer-position); right: 3px; bottom: auto; left: auto; width: 25%; height: 2px; transform: translateY(-50%); }
+  .ct-observation::before { top: 50%; right: -4px; left: auto; transform: translateY(-50%); }
+  .ct-belt-ticks { inset: 0 auto 0 0; width: 36px; height: auto; }
+  .ct-belt-ticks span { top: var(--position); right: 0; left: auto; transform: translateY(-50%); }
+  .ct-belt-ticks span:last-child { transform: translateY(-100%); }
+  .ct-attributes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ct-attributes div:nth-child(2) { grid-column: 1 / -1; grid-row: 2; }
+  #season-comparison { gap: 5px; }
+}
+
+@media (max-width: 380px) {
+  .ct-monsoon-track > div { padding: 5px; font-size: .83rem; }
+  #climate-plot { --axis-width: 34px; padding-right: 6px; }
+}
+
+    .solar-keys {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:2px 0 8px}
+    .solar-keys button {min-height:60px;border:1px solid var(--line);border-radius:8px;background:#f1f5ef;color:var(--ink);padding:4px 2px}
+    .solar-keys button[aria-pressed="true"] {background:#d9eee4;border-color:var(--teal);box-shadow:inset 0 -3px var(--teal)}
+    .solar-keys strong,.solar-keys small {display:block}
+    .solar-keys small {font-size:.72rem}
+    .season-heading {display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+    .season-heading button {font-size:.8rem;min-height:44px}
+    #season-comparison>.season-card {display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:4px}
+    .air-sample {--dx:0;--dy:-11px;display:flex;justify-content:space-evenly;align-items:center;min-height:51px;border-radius:8px;overflow:hidden;background:#dcefeb;color:#176e70;font-size:1.3rem}
+    .air-sample[data-flow="down"] {--dy:11px;background:#faead8;color:#915022}
+    .air-sample[data-flow="across"] {--dx:12px;--dy:0;background:#e4edf9;color:#335c92}
+    .air-sample b {animation:study-air 1.45s linear infinite;animation-play-state:paused}
+    .air-sample b:nth-child(2) {animation-delay:-.47s}
+    .air-sample b:nth-child(3) {animation-delay:-.85s}
+    [data-playing] .air-sample b {animation-play-state:running}
+    @keyframes study-air {0% {opacity:0} 25%,70% {opacity:1} 100% {transform:translate(var(--dx),var(--dy));opacity:0}}
+    @media(prefers-reduced-motion:reduce) {.air-sample b {animation:none}}
+  </style>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">跳到教学内容</a>
+  <header class="site-header">
+    <div class="shell">
+      <a class="brand" href="#top"><span class="brand-icon" aria-hidden="true"><span></span></span>大气环流实验室</a>
+      <nav class="top-links" aria-label="主要章节">
+        <a href="#circulation" data-section-link>环流模型</a>
+        <a href="#seasons" data-section-link>季节移动</a>
+        <a href="#climates" data-section-link>气候反查</a>
+      </nav>
+      <div class="curriculum">人教版地理 · 选择性必修 1</div>
+    </div>
+  </header>
+  <main class="shell" id="main">
+    <div class="hero">
+      <div>
+        <p class="kicker">人教版 · 自然地理基础</p>
+        <h1>从三圈环流到<span>典型气候成因</span></h1>
+        <p>开启地转偏向，移动季节，从气流读懂气候。</p>
+      </div>
+      <div class="hero-meta"><strong>第三章 · 大气的运动</strong>气压带和风带及其气候影响</div>
+    </div>
+
+    <details class="warmup" id="warmup">
+      <summary><span class="summary-plus" aria-hidden="true"></span><span class="summary-title">热力环流热身</span><span class="summary-sub">约 30 秒 · 从冷热不均开始</span></summary>
+      <div class="warm-grid">
+        <div class="warm-model" id="warm-model" data-time="day">
+          <svg id="warm-diagram" viewBox="0 0 480 244" role="img" aria-label="海岸剖面，左侧陆地，右侧海洋">
+            <defs>
+              <marker id="warm-arrowhead" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto">
+                <path d="M0 0 L5 2.5 L0 5 Z" fill="#399b91"/>
+              </marker>
+            </defs>
+            <g class="warm-sky">
+              <text id="warm-sky-label" x="18" y="29">白天 · 海风</text>
+              <g id="warm-vertical" hidden>
+                <path id="warm-left-air" class="warm-flow" marker-end="url(#warm-arrowhead)"/>
+                <path id="warm-right-air" class="warm-flow" marker-end="url(#warm-arrowhead)"/>
+                <text id="warm-left-label" x="65" y="114" text-anchor="end"></text>
+                <text id="warm-right-label" x="412" y="114"></text>
+              </g>
+              <g id="warm-horizontal" hidden>
+                <path id="warm-upper-air" class="warm-flow" marker-end="url(#warm-arrowhead)"/>
+                <path id="warm-lower-air" class="warm-flow" marker-end="url(#warm-arrowhead)"/>
+                <text id="warm-upper-label" x="240" y="57" text-anchor="middle"></text>
+                <text id="warm-lower-label" x="240" y="151" text-anchor="middle"></text>
+              </g>
+              <g id="warm-particles" hidden>
+                <circle class="warm-dot" r="5"/><circle class="warm-dot" r="5"/><circle class="warm-dot" r="5"/>
+              </g>
+            </g>
+            <path id="warm-land" d="M0 205 H208 L240 218 V244 H0 Z" class="warm-heated"/>
+            <path id="warm-sea" d="M240 218 Q256 208 272 218 T304 218 T336 218 T368 218 T400 218 T432 218 T464 218 L480 216 V244 H240 Z" class="warm-mild"/>
+            <text id="warm-land-label" x="115" y="233" text-anchor="middle">陆地 · 较暖</text>
+            <text id="warm-sea-label" x="364" y="237" text-anchor="middle">海洋 · 较凉</text>
+          </svg>
+        </div>
+        <div>
+          <div class="warm-controls" role="group" aria-label="昼夜切换">
+            <button type="button" class="button" data-warm-time="day" aria-pressed="true">白天</button>
+            <button type="button" class="button" data-warm-time="night" aria-pressed="false">夜晚</button>
+          </div>
+          <ol class="warm-steps" aria-label="热力环流形成顺序">
+            <li aria-current="step">海陆温差</li><li>空气升沉</li><li>水平气流</li><li>闭合环流</li>
+          </ol>
+          <p class="warm-help" id="warm-observation" aria-live="polite">白天陆地升温快，近地面空气比海洋上方暖。</p>
+          <div class="warm-controls" role="group" aria-label="海陆风动画">
+            <button type="button" class="button primary" id="warm-play">播放</button>
+            <button type="button" class="button" id="warm-replay">重播</button>
+            <button type="button" class="button" id="warm-next">下一步</button>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <section id="circulation" aria-labelledby="circulation-title">
+      <div class="stage">
+        <div class="stage-main">
+          <header class="stage-top">
+            <h2 id="circulation-title">建立环流模型</h2>
+            <div class="segmented" role="group" aria-label="环流显示方式">
+              <button type="button" data-flow-view="single" aria-pressed="true">一套环流</button>
+              <button type="button" data-flow-view="global" aria-pressed="false">铺满全球</button>
+            </div>
+            <div class="segmented" role="group" aria-label="观察半球">
+              <button type="button" data-hemisphere="north" aria-pressed="true">北半球</button>
+              <button type="button" data-hemisphere="south" aria-pressed="false">南半球</button>
+              <button type="button" data-hemisphere="both" aria-pressed="false">双半球</button>
+            </div>
+          </header>
+          <div class="globe-frame"><canvas id="globe-canvas" aria-label="大气环流空间模型，可用方向键转动，用加减键缩放" aria-describedby="model-caption">环流模式说明显示在本图旁。</canvas></div>
+          <div class="stage-bottom">
+            <p class="camera-help">拖拽旋转 · 双指或按钮缩放</p>
+            <div class="camera-controls" role="group" aria-label="球面视角">
+              <button type="button" class="button dark-button symbol" id="globe-zoom-out" aria-label="缩小">−</button>
+              <button type="button" class="button dark-button symbol" id="globe-zoom-in" aria-label="放大">+</button>
+              <button type="button" class="button dark-button" id="globe-reset">复位</button>
+            </div>
+          </div>
+        </div>
+        <div class="stage-sidebar">
+          <div><p class="kicker">均一地表模型</p><h2>从单圈到三圈</h2></div>
+          <button type="button" class="model-switch" id="coriolis-toggle" aria-pressed="false">地转偏向力<span class="switch-ui" aria-hidden="true"></span></button>
+          <div class="stage-explanation" aria-live="polite" aria-atomic="true">
+            <h3 id="model-status">单圈环流</h3>
+            <p id="model-caption">假设地表均一、地球不自转、太阳直射赤道。赤道上升，极地下沉。</p>
+          </div>
+          <div class="model-stages" role="group" aria-label="逐步查看模型">
+            <button type="button" class="model-stage" data-model-stage="0" aria-current="step">单圈环流</button>
+            <button type="button" class="model-stage" data-model-stage="1" id="deflection">高空气流偏转</button>
+            <button type="button" class="model-stage" data-model-stage="2">30° 附近下沉</button>
+            <button type="button" class="model-stage" data-model-stage="3">60° 辐合与 90° 下沉</button>
+            <button type="button" class="model-stage" data-model-stage="4">三圈与六组风</button>
+          </div>
+          <div class="progress-area">
+            <progress id="animation-progress" value="0" max="1" aria-label="模型过渡进度"></progress>
+            <div class="stage-actions" role="group" aria-label="动画速度与播放">
+              <button class="button dark-button" type="button" id="animation-play"><span data-control-label>播放</span></button>
+              <button class="button dark-button" type="button" id="animation-replay"><span data-control-label>重播</span></button>
+              <button class="button dark-button" type="button" id="animation-speed" aria-pressed="false"><span data-control-label>1×</span></button>
+              <button class="button dark-button" type="button" id="animation-step"><span data-control-label>下一步</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="legend" aria-label="环流图例"><span><i aria-hidden="true"></i>上升、低压</span><span><i class="dry" aria-hidden="true"></i>下沉、高压</span></div>
+      <details class="plain-details">
+        <summary>这个模型有哪些假设？</summary>
+        <p>环流用拉高的空间剖面表示。单圈和三圈都先把地表视为均一。三圈是长期平均的模式，其中中纬环流体现了天气系统的平均作用。加入季节和海陆差异后，可以进一步解释实际气候。</p>
+      </details>
+    </section>
+
+    <section class="study-section" id="belts" aria-labelledby="belt-title">
+      <header class="section-head">
+        <div><p class="kicker">从环流到水热</p><h2 id="belt-title">剖开看七压六风</h2></div>
+        <p>点一个带区读它的气流。改变月份，再看同一地点由谁控制。</p>
+      </header>
+      <div class="surface atlas">
+        <div class="atlas-top" id="seasons">
+          <div>
+            <div class="month-title"><label for="month-slider">移动季节</label><output id="month-display" for="month-slider">3 月</output></div>
+            <input class="month-range" type="range" id="month-slider" min="1" max="12" step="1" value="3">
+            <div class="solar-keys" role="group" aria-label="二分二至"><button type="button" data-solar="3"><strong>春分</strong><small>约 3 月 21 日</small><small>赤道</small></button><button type="button" data-solar="6"><strong>夏至</strong><small>约 6 月 22 日</small><small>北回归线</small></button><button type="button" data-solar="9"><strong>秋分</strong><small>约 9 月 23 日</small><small>赤道</small></button><button type="button" data-solar="12"><strong>冬至</strong><small>约 12 月 22 日</small><small>南回归线</small></button></div>
+            <p id="season-direction">春分附近，气压带和风带以赤道为中心对称分布。</p>
+          </div>
+          <div class="observatory">
+            <label for="observer-select">气候与示意纬度</label>
+            <select id="observer-select">
+              <option value="north35">地中海气候 · 35°N 大陆西岸</option>
+              <option value="south35">地中海气候 · 35°S 大陆西岸</option>
+              <option value="north12">热带草原气候 · 12°N</option>
+              <option value="south12">热带草原气候 · 12°S</option>
+              <option value="equator">热带雨林气候 · 0°</option>
+              <option value="north30">热带沙漠气候 · 30°N</option>
+              <option value="north50">温带海洋性气候 · 50°N 大陆西岸</option>
+            </select>
+            <div id="controller-readout" aria-live="polite"></div>
+          </div>
+        </div>
+        <div class="atlas-chart"><div id="belt-chart" aria-label="南北半球气压带和风带剖面"></div></div>
+        <div class="atlas-data" id="properties">
+          <div id="belt-detail" class="data-box" aria-live="polite"></div>
+          <div class="data-box"><div class="season-heading"><h3>两季水热对照</h3><button type="button" id="season-motion" class="button" aria-pressed="false">播放气流</button></div><div id="season-comparison" aria-label="两季水热对照"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="study-section" id="climates" aria-labelledby="climate-title">
+      <header class="section-head">
+        <div><p class="kicker">从水热到气候</p><h2 id="climate-title">追溯典型气候成因</h2></div>
+        <p>选择一个案例，比较典型纬度、海陆位置和影响气候的气流。</p>
+      </header>
+      <div class="mode-layout">
+        <div class="surface climate-surface">
+          <div id="climate-plot" aria-label="典型气候案例的纬度与海陆位置示意图"></div>
+          <div id="climate-types" role="group" aria-label="选择气候案例"></div><p class="climate-scope">色块示意五种典型气候与东亚季风案例的大致纬度和海陆位置。实际分布还受地形、洋流等因素影响。</p>
+        </div>
+        <div class="surface climate-explain">
+          <div id="climate-detail"></div>
+          <div id="monsoon-panel"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="path-section" id="learning-path">
+      <details class="path-details" id="path-details">
+        <summary><span class="summary-plus" aria-hidden="true"></span><span class="summary-title">完整学习路径</span><small id="path-location"></small></summary>
+        <nav aria-label="认知链"><ol class="path-links">
+          <li><a href="#warmup" data-path-name="热力环流">热力环流</a></li>
+          <li><a href="#circulation" data-path-name="单圈环流">单圈环流</a></li>
+          <li><a href="#deflection" data-path-name="地转偏向">地转偏向</a></li>
+          <li><a href="#belts" data-path-name="三圈与七压六风">三圈与七压六风</a></li>
+          <li><a href="#seasons" data-path-name="季节移动">季节移动</a></li>
+          <li><a href="#properties" data-path-name="气流水热性质">气流水热性质</a></li>
+          <li><a href="#climates" data-path-name="典型气候成因">典型气候成因</a></li>
+        </ol></nav>
+      </details>
+    </div>
+    <button type="button" class="button path-trigger" id="path-trigger" aria-controls="path-details" aria-expanded="false">学习路径</button>
+  </main>
+  <footer class="site-footer">
+    <div class="shell"><span>适合高中新生预习 · 人教版高中地理</span><span><a href="https://jc.pep.com.cn/?filed=%E9%AB%98%E4%B8%AD&amp;subject=%E5%9C%B0%E7%90%86" target="_blank" rel="noreferrer">人教社电子教材</a><a href="#top">回到顶部</a></span></div>
+  </footer>
+  <noscript>请启用浏览器的 JavaScript 以使用互动实验。</noscript>
+  <script>
+    'use strict';
+    (() => {
+      const byId = id => document.getElementById(id);
+      // 用同一条闭合路径追踪昼夜两种相反的海岸环流。
+      const model = byId('warm-model');
+      const playWarm = byId('warm-play');
+      const nextWarm = byId('warm-next');
+      const warmup = byId('warmup');
+      const warmSteps = [...warmup.querySelectorAll('.warm-steps li')];
+      const timeButtons = [...warmup.querySelectorAll('[data-warm-time]')];
+      const particles = byId('warm-particles');
+      const dots = [...particles.children];
+      const loop = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      const reducedWarmMotion = matchMedia('(prefers-reduced-motion: reduce)');
+      let day = true;
+      let warmStep = 0;
+      let playing = false;
+      let frame = 0;
+      let lastFrame = 0;
+      let elapsed = 0;
+      const warmDuration = 2200;
+
+      function positionDots() {
+        const length = loop.getTotalLength();
+        dots.forEach((dot, index) => {
+          const fraction = ((reducedWarmMotion.matches ? 0 : elapsed / 5200) + index / 3) % 1;
+          const point = loop.getPointAtLength(length * fraction);
+          dot.setAttribute('cx', point.x);
+          dot.setAttribute('cy', point.y);
+        });
+      }
+
+      function updateWarmDiagram() {
+        const warmX = day ? 92 : 388;
+        const coolX = day ? 388 : 92;
+        const warmPlace = day ? '陆地' : '海洋';
+        const coolPlace = day ? '海洋' : '陆地';
+        const wind = day ? '海风' : '陆风';
+        model.dataset.time = day ? 'day' : 'night';
+        model.dataset.step = String(warmStep);
+        byId('warm-sky-label').textContent = day ? '白天' : '夜晚';
+        byId('warm-diagram').setAttribute('aria-label', '左侧陆地，右侧海洋。' + warmPlace + '较暖，' + coolPlace + '较凉。');
+        byId('warm-land').setAttribute('class', day ? 'warm-heated' : 'warm-mild');
+        byId('warm-sea').setAttribute('class', day ? 'warm-mild' : 'warm-heated');
+        byId('warm-land-label').textContent = '陆地 · ' + (day ? '较暖' : '较凉');
+        byId('warm-sea-label').textContent = '海洋 · ' + (day ? '较凉' : '较暖');
+        byId('warm-left-air').setAttribute('d', day ? 'M92 156 V82' : 'M92 82 V156');
+        byId('warm-right-air').setAttribute('d', day ? 'M388 82 V156' : 'M388 156 V82');
+        byId('warm-left-label').textContent = day ? '上升' : '下沉';
+        byId('warm-right-label').textContent = day ? '下沉' : '上升';
+        const offset = day ? 16 : -16;
+        byId('warm-upper-air').setAttribute('d', 'M' + (warmX + offset) + ' 69 H' + (coolX - offset));
+        byId('warm-lower-air').setAttribute('d', 'M' + (coolX - offset) + ' 169 H' + (warmX + offset));
+        byId('warm-upper-label').textContent = '高空 · ' + warmPlace + '侧 → ' + coolPlace + '侧';
+        byId('warm-lower-label').textContent = '近地面 · ' + coolPlace + ' → ' + warmPlace;
+        loop.setAttribute('d', 'M' + warmX + ' 149 V89 Q' + warmX + ' 69 ' + (warmX + offset) + ' 69 H' + (coolX - offset) +
+          ' Q' + coolX + ' 69 ' + coolX + ' 89 V149 Q' + coolX + ' 169 ' + (coolX - offset) + ' 169 H' + (warmX + offset) +
+          ' Q' + warmX + ' 169 ' + warmX + ' 149 Z');
+        byId('warm-vertical').toggleAttribute('hidden', warmStep < 1);
+        byId('warm-horizontal').toggleAttribute('hidden', warmStep < 2);
+        particles.toggleAttribute('hidden', warmStep < 3);
+        if (warmStep === 3) positionDots();
+        const notes = [
+          day ? '白天陆地升温快，陆地上方近地空气较暖。' : '夜晚陆地降温快，海洋上方近地空气相对较暖。',
+          warmPlace + '上方暖空气受热膨胀上升，' + coolPlace + '上方较冷空气下沉。',
+          '升沉使同一高度出现气压差。近地面从较冷侧的高压流向较暖侧的低压，高空气流方向相反。',
+          '升沉与两层水平气流首尾相接。近地面风从' + coolPlace + '吹向' + warmPlace + '，称为' + wind + '。'
+        ];
+        byId('warm-observation').textContent = notes[warmStep];
+        warmSteps.forEach((item, index) => index === warmStep ? item.setAttribute('aria-current', 'step') : item.removeAttribute('aria-current'));
+        timeButtons.forEach(button => button.setAttribute('aria-pressed', String((button.dataset.warmTime === 'day') === day)));
+        nextWarm.disabled = warmStep === 3;
+      }
+
+      function animateWarm(now) {
+        if (lastFrame) elapsed += Math.min(100, now - lastFrame);
+        lastFrame = now;
+        if (warmStep < 3 && elapsed >= warmDuration) {
+          warmStep += 1;
+          elapsed = 0;
+          updateWarmDiagram();
+        }
+        if (warmStep === 3) {
+          positionDots();
+          if (reducedWarmMotion.matches) { setWarmPlaying(false); return; }
+        }
+        frame = requestAnimationFrame(animateWarm);
+      }
+
+      function setWarmPlaying(value) {
+        cancelAnimationFrame(frame);
+        playing = value;
+        model.toggleAttribute('data-playing', playing);
+        lastFrame = 0;
+        playWarm.textContent = playing ? '暂停' : (warmStep || elapsed ? '继续' : '播放');
+        if (playing) frame = requestAnimationFrame(animateWarm);
+      }
+
+      function restartWarm(autoplay) {
+        warmStep = 0;
+        elapsed = 0;
+        updateWarmDiagram();
+        setWarmPlaying(autoplay);
+      }
+
+      timeButtons.forEach(button => button.addEventListener('click', () => {
+        day = button.dataset.warmTime === 'day';
+        restartWarm(!reducedWarmMotion.matches);
+      }));
+      playWarm.addEventListener('click', () => setWarmPlaying(!playing));
+      byId('warm-replay').addEventListener('click', () => restartWarm(true));
+      nextWarm.addEventListener('click', () => {
+        warmStep += 1;
+        elapsed = 0;
+        setWarmPlaying(false);
+        updateWarmDiagram();
+      });
+      warmup.addEventListener('toggle', () => { if (!warmup.open && playing) setWarmPlaying(false); });
+      updateWarmDiagram();
+      const path = byId('path-details');
+      const trigger = byId('path-trigger');
+      const links = [...path.querySelectorAll('[data-path-name]')];
+      trigger.addEventListener('click', () => {
+        path.open = true;
+        path.scrollIntoView({block: 'end'});
+        path.querySelector('summary').focus({preventScroll: true});
+      });
+      path.addEventListener('toggle', () => trigger.setAttribute('aria-expanded', path.open));
+      function track() {
+        const targets = links.map(link => byId(link.hash.slice(1)));
+        let index = 1;
+        targets.forEach((target, i) => {
+          if (i !== 4 && target.getBoundingClientRect().top < innerHeight * .37) index = i;
+        });
+        if (index === 3 && Number(byId('month-slider').value) !== 3) index = 4;
+        if (index === 0 && !byId('warmup').open) index = 1;
+        links.forEach((link, i) => i === index ? link.setAttribute('aria-current', 'step') : link.removeAttribute('aria-current'));
+        byId('path-location').textContent = '当前位置 · ' + links[index].dataset.pathName;
+      }
+      links[0].addEventListener('click', () => { byId('warmup').open = true; });
+      addEventListener('scroll', track, {passive: true});
+      addEventListener('resize', track);
+      byId('month-slider').addEventListener('input', track);
+      track();
+    })();
+    (() => {
+  const canvas = document.getElementById('globe-canvas');
+  const context = canvas?.getContext('2d');
+  if (!context) return;
+
+  const toggle = document.getElementById('coriolis-toggle');
+  const title = document.getElementById('model-status');
+  const caption = document.getElementById('model-caption');
+  const play = document.getElementById('animation-play');
+  const replay = document.getElementById('animation-replay');
+  const speedButton = document.getElementById('animation-speed');
+  const step = document.getElementById('animation-step');
+  const progress = document.getElementById('animation-progress');
+  const flowViewButtons = [...document.querySelectorAll('[data-flow-view]')];
+  const hemisphereButtons = [...document.querySelectorAll('[data-hemisphere]')];
+  const stageButtons = [...document.querySelectorAll('[data-model-stage]')];
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  const stages = [
+    { at: 0, title: '01 · 理想单圈', caption: '赤道受热上升，极地冷却下沉。高空流向极地，近地面流回赤道。' },
+    { at: 0.1, title: '02 · 高空气流偏转', caption: '从赤道流向高纬的高空气流，在北半球右偏、南半球左偏，逐渐成为由西向东的西风。' },
+    { at: 3.1, title: '03 · 副热带高气压带', caption: '30°附近高空气流汇聚下沉，近地面形成副热带高气压带。' },
+    { at: 5.9, title: '04 · 副极地低气压带', caption: '30°吹来的较暖西风与90°吹来的冷空气在60°附近辐合，暖空气沿冷空气爬升，形成动力低压。极地空气冷却变密，在90°下沉形成热力高压。60°上升气流的一支经高空补向极地，地面冷空气再流回60°，闭合成极地环流。' },
+    { at: 8.7, title: '05 · 三圈与地面风', caption: '高空紫色箭头显示理想环流中的转向。赤道上升的气流向两极输送时逐渐东偏。近地面则形成信风、盛行西风和极地东风。' }
+  ];
+  const endTime = 11.1;
+  const colors = {
+    rise: '#81ebff',
+    sink: '#ffb680',
+    upper: '#9eaefd',
+    surface: '#60e3c7',
+    low: '#82dfff',
+    high: '#ffb680'
+  };
+  const toRad = Math.PI / 180;
+  const clamp = (number, min, max) => Math.min(max, Math.max(min, number));
+  const mix = (from, to, fraction) => from + (to - from) * fraction;
+
+  let stage = 0;
+  let stageTime = 0;
+  let flowTime = 0;
+  let running = false;
+  let playbackSpeed = 1;
+  let animationFrame = 0;
+  let previousFrame = 0;
+  let hemisphere = 'north';
+  let showGlobal = false;
+  let width = 0;
+  let height = 0;
+  let radius = 0;
+  let centerX = 0;
+  let centerY = 0;
+  let yaw = 0;
+  let pitch = 0;
+  let zoom = 1;
+
+  function resetView() {
+    yaw = -0.49;
+    pitch = hemisphere === 'south' ? -0.20 : 0.20;
+    zoom = 1;
+    measure();
+  }
+
+  function measure() {
+    width = canvas.clientWidth;
+    height = canvas.clientHeight;
+    if (!width || !height) return;
+    const resolution = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(width * resolution);
+    canvas.height = Math.round(height * resolution);
+    context.setTransform(resolution, 0, 0, resolution, 0, 0);
+    draw();
+  }
+
+  function project(latitude, longitude, altitude = 1) {
+    const lat = latitude * toRad;
+    const lon = longitude * toRad + yaw;
+    const x = altitude * Math.cos(lat) * Math.sin(lon);
+    const y = altitude * Math.sin(lat);
+    const z = altitude * Math.cos(lat) * Math.cos(lon);
+    const depth = y * Math.sin(pitch) + z * Math.cos(pitch);
+    return {
+      x: centerX + radius * x,
+      y: centerY - radius * (y * Math.cos(pitch) - z * Math.sin(pitch)),
+      depth
+    };
+  }
+
+  function lineBetween(start, end) {
+    return Array.from({ length: 25 }, (_, index) => {
+      const fraction = index / 24;
+      return project(
+        mix(start[0], end[0], fraction),
+        mix(start[1], end[1], fraction),
+        mix(start[2], end[2], fraction)
+      );
+    });
+  }
+
+  function drawLine(points, color, lineWidth, opacity = 1, showBack = false) {
+    context.strokeStyle = color;
+    context.lineWidth = lineWidth;
+    context.lineCap = 'round';
+    context.lineJoin = 'round';
+    context.globalAlpha = opacity;
+    context.beginPath();
+    for (let index = 1; index < points.length; index += 1) {
+      const previous = points[index - 1];
+      const next = points[index];
+      if (!showBack && (previous.depth + next.depth < 0)) continue;
+      context.moveTo(previous.x, previous.y);
+      context.lineTo(next.x, next.y);
+    }
+    context.stroke();
+    context.globalAlpha = 1;
+  }
+
+  function drawArrow(points, fraction, color, opacity, size) {
+    const index = clamp(Math.round(fraction * (points.length - 1)), 1, points.length - 2);
+    const node = points[index];
+    if (node.depth < 0) return;
+    const previous = points[index - 1];
+    const next = points[index + 1];
+    const angle = Math.atan2(next.y - previous.y, next.x - previous.x);
+    context.save();
+    context.translate(node.x, node.y);
+    context.rotate(angle);
+    context.globalAlpha = opacity;
+    context.strokeStyle = color;
+    context.lineWidth = 2;
+    context.lineCap = 'round';
+    context.lineJoin = 'round';
+    context.beginPath();
+    context.moveTo(-size, -size * 0.55);
+    context.lineTo(0, 0);
+    context.lineTo(-size, size * 0.55);
+    context.stroke();
+    context.restore();
+  }
+
+  function drawFlow(points, color, emphasis = 1, offset = 0) {
+    if (emphasis <= 0) return;
+    // 实心球面遮挡背面的流线。
+    drawLine(points, color, 2.5, emphasis * 0.86);
+    drawArrow(points, 0.57, color, emphasis, 8);
+    const fraction = ((flowTime * 0.55 + offset) % 1);
+    drawArrow(points, fraction, color, emphasis * 0.52, 5);
+  }
+
+  function drawLatLine(latitude, color, lineWidth, opacity, altitude = 1) {
+    const points = Array.from({ length: 73 }, (_, index) => project(latitude, index * 5, altitude));
+    drawLine(points, color, lineWidth, opacity);
+  }
+
+  function drawGlobe() {
+    const atmosphere = context.createRadialGradient(centerX, centerY, radius * 0.79, centerX, centerY, radius * 1.22);
+    atmosphere.addColorStop(0, 'rgba(55, 115, 197, 0)');
+    atmosphere.addColorStop(0.66, 'rgba(57, 120, 215, 0.17)');
+    atmosphere.addColorStop(1, 'rgba(57, 120, 215, 0)');
+    context.fillStyle = atmosphere;
+    context.fillRect(0, 0, width, height);
+
+    const surface = context.createRadialGradient(centerX - radius * 0.28, centerY - radius * 0.37, 0, centerX, centerY, radius);
+    surface.addColorStop(0, '#376e96');
+    surface.addColorStop(0.62, '#132f56');
+    surface.addColorStop(1, '#0a1b38');
+    context.beginPath();
+    context.arc(centerX, centerY, radius, 0, 2 * Math.PI);
+    context.fillStyle = surface;
+    context.fill();
+    context.strokeStyle = '#4577a9';
+    context.lineWidth = 1;
+    context.stroke();
+
+    for (let longitude = 0; longitude < 360; longitude += 20) {
+      const points = Array.from({ length: 37 }, (_, index) => project(-90 + index * 5, longitude));
+      drawLine(points, '#6093c6', 0.8, 0.40);
+    }
+    for (let latitude = -75; latitude <= 75; latitude += 15) {
+      const referenceLatitude = latitude % 30 === 0;
+      drawLatLine(latitude, '#71a0ce', referenceLatitude ? 1.2 : 0.8, referenceLatitude ? 0.59 : 0.36);
+    }
+  }
+
+  function drawPressure(latitude, pressure, intensity = 1) {
+    const color = colors[pressure];
+    if (Math.abs(latitude) < 90) drawLatLine(latitude, color, 6, intensity * 0.17, 1.006);
+    const point = project(latitude, 63, 1.025);
+    if (point.depth < 0 && Math.abs(latitude) < 90) return;
+    context.globalAlpha = intensity;
+    context.fillStyle = '#0a172f';
+    context.strokeStyle = color;
+    context.lineWidth = 1.5;
+    context.beginPath();
+    context.arc(point.x, point.y, 11, 0, 2 * Math.PI);
+    context.fill();
+    context.stroke();
+    context.fillStyle = color;
+    context.font = 'bold 12px system-ui, sans-serif';
+    context.textAlign = 'center';
+    context.textBaseline = 'middle';
+    context.fillText(pressure === 'low' ? '低' : '高', point.x, point.y + 0.5);
+    if (width > 310) {
+      context.font = '11px system-ui, sans-serif';
+      context.fillStyle = '#b9cde6';
+      context.textAlign = point.x > width - 48 ? 'right' : 'left';
+      const labelX = point.x + (context.textAlign === 'right' ? -16 : 16);
+      const hemisphereLabel = latitude > 0 ? 'N' : 'S';
+      const label = latitude === 0 ? '0°' : `${Math.abs(latitude)}°${hemisphereLabel}`;
+      context.fillText(label, labelX, point.y);
+    }
+    context.globalAlpha = 1;
+  }
+
+  // 经度也参与投影。倾斜只表示理想模式中的偏转，距离和角度经过放大。
+  const rotatedLongitudes = { 0: 0, 30: 52, 60: 82, 90: 126 };
+
+  function upperFlow(riseLatitude, sinkLatitude, riseLongitude, sinkLongitude, altitude) {
+    return Array.from({ length: 41 }, (_, index) => {
+      const t = index / 40;
+      return project(
+        mix(riseLatitude, sinkLatitude, Math.sin(t * Math.PI / 2)),
+        mix(riseLongitude, sinkLongitude, t * t),
+        altitude
+      );
+    });
+  }
+
+  function drawLoop(riseLatitude, sinkLatitude, longitude, altitude, emphasis, skipUpper = false, rotates = false) {
+    const riseLongitude = longitude + (rotates ? rotatedLongitudes[Math.abs(riseLatitude)] : 0);
+    const sinkLongitude = longitude + (rotates ? rotatedLongitudes[Math.abs(sinkLatitude)] : 0);
+    const lowerStart = [riseLatitude, riseLongitude, 1.035];
+    const upperStart = [riseLatitude, riseLongitude, altitude];
+    const upperEnd = [sinkLatitude, sinkLongitude, altitude];
+    const lowerEnd = [sinkLatitude, sinkLongitude, 1.035];
+    drawFlow(lineBetween(lowerStart, upperStart), colors.rise, emphasis, (longitude + 360) / 360);
+    if (!skipUpper) {
+      const upper = rotates ? upperFlow(riseLatitude, sinkLatitude, riseLongitude, sinkLongitude, altitude) : lineBetween(upperStart, upperEnd);
+      drawFlow(upper, colors.upper, emphasis, 0.25);
+    }
+    drawFlow(lineBetween(upperEnd, lowerEnd), colors.sink, emphasis, 0.5);
+    drawFlow(lineBetween(lowerEnd, lowerStart), colors.surface, emphasis, 0.75);
+  }
+
+  function drawEastwardBend(sign, longitude, emphasis = 1) {
+    const points = upperFlow(0, sign * 30, longitude, longitude + rotatedLongitudes[30], 1.32);
+    drawFlow(points, colors.upper, emphasis);
+  }
+
+  function drawSurfaceWinds(sign, emphasis) {
+    // 风向按来向命名，箭头从高压端出发并指向低压端。
+    const winds = [
+      { start: 25, end: 10, turn: -25, color: '#7cebcb' },
+      { start: 36, end: 50, turn: 25, color: '#a5b4ff' },
+      { start: 81, end: 67, turn: -25, color: '#87d4ff' }
+    ];
+    for (const wind of winds) {
+      for (const longitude of (showGlobal ? Array.from({ length: 12 }, (_, index) => index * 30) : [-21])) {
+        const points = lineBetween(
+          [sign * wind.start, longitude, 1.014],
+          [sign * wind.end, longitude + wind.turn, 1.014]
+        );
+        drawFlow(points, wind.color, 0.79 * emphasis, wind.start / 90);
+      }
+    }
+  }
+
+  function draw() {
+    if (!width || !height) return;
+    radius = Math.min(width * 0.36, height * 0.34) * zoom;
+    centerX = width * (width < 540 ? 0.54 : 0.52);
+    const viewHemisphere = showGlobal ? 'both' : hemisphere;
+    centerY = height * (viewHemisphere === 'north' ? 0.55 : viewHemisphere === 'south' ? 0.45 : 0.50);
+    context.fillStyle = '#0b1830';
+    context.fillRect(0, 0, width, height);
+    drawGlobe();
+
+    const phaseBlend = clamp((stageTime - stages[stage].at) / 0.75, 0, 1);
+    const signs = viewHemisphere === 'both' ? [1, -1] : [viewHemisphere === 'north' ? 1 : -1];
+    const longitudes = showGlobal ? [-37, 8, 53, 98, 143, 188, 233, 278] : [-37];
+    for (const sign of signs) {
+      for (const longitude of longitudes) {
+        const weight = longitude === -37 ? 1 : 0.46;
+      if (stage <= 1) {
+        // 单圈模型仅保留赤道与极地之间的一条闭合返流。
+        if (stage === 0) {
+          drawLoop(0, sign * 90, longitude, 1.32, weight);
+        } else {
+          drawLoop(0, sign * 90, longitude, 1.32, weight * (1 - phaseBlend));
+          drawLoop(0, sign * 90, longitude, 1.32, weight * phaseBlend * 0.28, true);
+          drawEastwardBend(sign, longitude, weight * phaseBlend);
+        }
+      } else {
+        if (stage === 2 && phaseBlend < 1) {
+          drawLoop(0, sign * 90, longitude, 1.32, weight * (1 - phaseBlend) * 0.28, true);
+          drawEastwardBend(sign, longitude, weight * (1 - phaseBlend));
+        }
+        // 中纬圈与低纬圈、高纬圈共用上升或下沉分支，构成连续经向剖面。
+        drawLoop(0, sign * 30, longitude, 1.32, weight * (stage === 2 ? phaseBlend : 1), false, true);
+        if (stage >= 3) {
+          const outerLoops = weight * (stage === 3 ? phaseBlend * 0.85 : 0.85);
+          drawLoop(sign * 60, sign * 30, longitude, 1.27, outerLoops, false, true);
+          drawLoop(sign * 60, sign * 90, longitude, 1.22, outerLoops, false, true);
+        }
+      }
+      }
+      // 先在60°阶段显示到达锋区的两支近地面气流。
+      if (stage >= 3) drawSurfaceWinds(sign, stage === 3 ? phaseBlend * 0.55 : 0.55 + phaseBlend * 0.45);
+    }
+
+    drawPressure(0, 'low');
+    for (const sign of signs) {
+      drawPressure(sign * 90, 'high');
+      if (stage >= 2) drawPressure(sign * 30, 'high', stage === 2 ? phaseBlend : 1);
+      if (stage >= 3) drawPressure(sign * 60, 'low', stage === 3 ? phaseBlend : 1);
+    }
+  }
+
+  function updateControl(button, label) {
+    if (!button) return;
+    button.setAttribute('aria-label', label);
+    const text = button.querySelector('[data-control-label]');
+    if (text) text.textContent = label;
+    else if (button.childElementCount === 0) button.textContent = label;
+  }
+
+  function updateState() {
+    const lesson = stages[stage];
+    toggle?.setAttribute('aria-pressed', String(stage !== 0));
+    canvas.setAttribute('aria-label', `${lesson.title}。${lesson.caption}可用方向键旋转，加号和减号缩放。`);
+    if (title) title.textContent = lesson.title;
+    if (caption) caption.textContent = lesson.caption;
+    if (step) step.disabled = stage === stages.length - 1;
+    for (const button of stageButtons) {
+      const current = Number(button.dataset.modelStage) === stage;
+      if (current) button.setAttribute('aria-current', 'step');
+      else button.removeAttribute('aria-current');
+    }
+    for (const button of hemisphereButtons) {
+      button.disabled = showGlobal;
+      button.setAttribute('aria-pressed', String(button.dataset.hemisphere === (showGlobal ? 'both' : hemisphere)));
+    }
+    for (const button of flowViewButtons) {
+      button.setAttribute('aria-pressed', String((button.dataset.flowView === 'global') === showGlobal));
+    }
+    updatePlaying();
+  }
+
+  function updatePlaying() {
+    updateControl(play, running ? '暂停' : '播放');
+    play?.setAttribute('aria-pressed', String(running));
+    updateControl(speedButton, playbackSpeed === 1 ? '1× 正常' : '0.5× 慢速');
+    speedButton?.setAttribute('aria-pressed', String(playbackSpeed !== 1));
+  }
+
+  function updateProgress() {
+    if (!progress) return;
+    progress.max = endTime;
+    progress.value = stageTime;
+  }
+
+  function animate(now) {
+    animationFrame = 0;
+    if (!running) return;
+    const elapsed = previousFrame ? Math.min((now - previousFrame) / 1000, 0.08) * playbackSpeed : 0;
+    previousFrame = now;
+    flowTime += elapsed;
+    if (stage > 0 && stageTime < endTime) {
+      stageTime = Math.min(stageTime + elapsed, endTime);
+      if (stageTime >= stages[stage + 1]?.at) {
+        stage += 1;
+        updateState();
+      }
+      updateProgress();
+      if (stageTime >= endTime) setPlaying(false);
+    }
+    draw();
+    if (running) animationFrame = requestAnimationFrame(animate);
+  }
+
+  function setPlaying(playing) {
+    running = playing;
+    previousFrame = 0;
+    if (running && !animationFrame) animationFrame = requestAnimationFrame(animate);
+    if (!running && animationFrame) {
+      cancelAnimationFrame(animationFrame);
+      animationFrame = 0;
+    }
+    updatePlaying();
+  }
+
+  function seek(nextStage, resume = false) {
+    stage = nextStage;
+    const autoPlay = resume && !reducedMotion.matches;
+    stageTime = stages[stage].at;
+    if (!autoPlay && stage > 0) stageTime = stage === stages.length - 1 ? endTime : stageTime + 0.75;
+    flowTime = 0;
+    setPlaying(autoPlay);
+    updateState();
+    updateProgress();
+    draw();
+  }
+
+  toggle?.addEventListener('click', () => seek(stage ? 0 : 1, !stage));
+  play?.addEventListener('click', () => setPlaying(!running));
+  replay?.addEventListener('click', () => seek(stage ? 1 : 0, true));
+  speedButton?.addEventListener('click', () => {
+    playbackSpeed = playbackSpeed === 1 ? 0.5 : 1;
+    updatePlaying();
+  });
+  step?.addEventListener('click', () => {
+    if (stage < stages.length - 1) seek(stage + 1);
+  });
+  for (const button of stageButtons) {
+    button.addEventListener('click', () => {
+      const targetStage = Number(button.dataset.modelStage);
+      if (stages[targetStage]) seek(targetStage);
+    });
+  }
+  for (const button of flowViewButtons) {
+    button.addEventListener('click', () => {
+      showGlobal = button.dataset.flowView === 'global';
+      updateState();
+      draw();
+    });
+  }
+
+  for (const button of hemisphereButtons) {
+    button.addEventListener('click', () => {
+      hemisphere = button.dataset.hemisphere;
+      resetView();
+      updateState();
+    });
+  }
+
+  function changeZoom(multiplier) {
+    zoom = clamp(zoom * multiplier, 0.67, 1.8);
+    draw();
+  }
+
+  function rotate(horizontal, vertical) {
+    yaw += horizontal;
+    pitch = clamp(pitch + vertical, -1.2, 1.2);
+    draw();
+  }
+
+  document.getElementById('globe-zoom-in')?.addEventListener('click', () => changeZoom(1.16));
+  document.getElementById('globe-zoom-out')?.addEventListener('click', () => changeZoom(1 / 1.16));
+  document.getElementById('globe-reset')?.addEventListener('click', resetView);
+  canvas.tabIndex = 0;
+  canvas.style.touchAction = 'none';
+  canvas.addEventListener('keydown', (event) => {
+    const rotations = { ArrowLeft: [-0.13, 0], ArrowRight: [0.13, 0], ArrowUp: [0, 0.13], ArrowDown: [0, -0.13] };
+    const direction = rotations[event.key];
+    if (direction) rotate(...direction);
+    else if (event.key === '+' || event.key === '=') changeZoom(1.16);
+    else if (event.key === '-') changeZoom(1 / 1.16);
+    else if (event.key === 'Home') resetView();
+    else return;
+    event.preventDefault();
+  });
+
+  const pointers = new Map();
+  const distanceBetween = () => {
+    const [first, second] = pointers.values();
+    return Math.hypot(first.x - second.x, first.y - second.y);
+  };
+  canvas.addEventListener('pointerdown', (event) => {
+    if (event.button !== 0 || pointers.size >= 2) return;
+    pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    canvas.setPointerCapture(event.pointerId);
+  });
+  canvas.addEventListener('pointermove', (event) => {
+    const previous = pointers.get(event.pointerId);
+    if (!previous) return;
+    const previousDistance = pointers.size === 2 ? distanceBetween() : 0;
+    pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    if (previousDistance > 0) changeZoom(distanceBetween() / previousDistance);
+    else rotate((event.clientX - previous.x) * 0.008, (event.clientY - previous.y) * 0.008);
+  });
+  for (const event of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+    canvas.addEventListener(event, (pointer) => pointers.delete(pointer.pointerId));
+  }
+  canvas.addEventListener('wheel', (event) => {
+    if (!event.ctrlKey) return;
+    event.preventDefault();
+    changeZoom(Math.exp(-event.deltaY * 0.004));
+  }, { passive: false });
+  reducedMotion.addEventListener('change', (event) => {
+    if (event.matches) setPlaying(false);
+  });
+  new ResizeObserver(measure).observe(canvas);
+  resetView();
+  updateState();
+  updateProgress();
+})();
+
+    (() => {
+  'use strict';
+
+  const byId = (id) => document.getElementById(id);
+  const chart = byId('belt-chart');
+  const slider = byId('month-slider');
+  const observer = byId('observer-select');
+
+  const latitudeLabel = (latitude) => latitude === 0 ? '0°' : `${Math.abs(latitude)}°${latitude > 0 ? 'N' : 'S'}`;
+  const displayLatitude = (latitude) => latitudeLabel(Math.round(latitude * 10) / 10);
+  const axisPosition = (latitude) => (90 - latitude) / 1.8;
+  const observationPoints = { north35: 35, south35: -35, north12: 12, south12: -12, equator: 0, north30: 30, north50: 50 };
+  const offsetByMonth = [0, -6.9, -4, 0, 4, 6.9, 8, 6.9, 4, 0, -4, -6.9, -8];
+  const sunByMonth = [0, -20.3, -11.7, 0, 11.7, 20.3, 23.4, 20.3, 11.7, 0, -11.7, -20.3, -23.4];
+
+  // 赤道、30°与60°附近的带区随季节移动，极点固定，避免高纬带被推出模型。
+  function shiftLatitude(latitude, month) {
+    const polarTaper = Math.min(1, (90 - Math.abs(latitude)) / 35);
+    return latitude + offsetByMonth[month] * polarTaper;
+  }
+
+  const beltTypes = {
+    'eq-low': { name: '赤道低压带', short: '赤道低压', style: 'low', cause: '热力成因', direction: '近地面信风辐合，气流上升', thermal: '湿热', detail: '空气上升冷却，水汽易凝结，近赤道陆地常见对流雨。' },
+    'trade': { name: '低纬信风带', short: '信风', style: 'trade', cause: '气压差与地转偏向力', direction: '副热带高压 → 赤道低压', thermal: '暖，常少雨', detail: '空气吹向较低纬、沿途增温，水汽不易凝结。从海上吹来并被地形抬升时也能带来降水。' },
+    'sub-high': { name: '副热带高压带', short: '副热带高压', style: 'high', cause: '动力成因', direction: '高空气流下沉，近地面向两侧辐散', thermal: '干热', detail: '空气下沉增温，水汽不易凝结，多晴朗干燥，是热带沙漠气候的主要成因之一。' },
+    'west': { name: '盛行西风带', short: '西风', style: 'west', cause: '气压差与地转偏向力', direction: '副热带高压 → 副极地低压', thermal: '来自海洋时温湿', detail: '空气流向较高纬并降温，从海洋吹上大陆西岸时，常带来水汽和降水。' },
+    'sub-low': { name: '副极地低压带', short: '副极地低压', style: 'low', cause: '动力成因', direction: '近地面西风与极地东风汇合，较暖气流沿冷气流爬升', thermal: '偏凉，多云雨', detail: '南北半球约60°附近，暖气流被迫抬升，有利于云和降水形成。' },
+    'east': { name: '极地东风带', short: '极地东风', style: 'east', cause: '气压差与地转偏向力', direction: '极地高压 → 副极地低压', thermal: '干冷', detail: '气流来自高纬寒冷地区，水汽含量通常较少。' },
+    'polar-high': { name: '极地高压带', short: '极地高压', style: 'high', cause: '热力成因', direction: '冷空气下沉，近地面流向较低纬', thermal: '干冷', detail: '极地冷空气下沉，水汽少，降水稀少。' },
+  };
+
+  const northernBands = [
+    ['trade', 8.5, 21.5, '东北信风', '东北 → 西南'],
+    ['sub-high', 21.5, 38.5],
+    ['west', 38.5, 58.5, '', '西南 → 东北'],
+    ['sub-low', 58.5, 68],
+    ['east', 68, 80, '', '东北 → 西南'],
+    ['polar-high', 80, 90],
+  ];
+
+  const southernDirections = { trade: '东南 → 西北', west: '西北 → 东南', east: '东南 → 西北' };
+  const makeBelt = ([type, start, end, shortName, direction], hemisphere) => {
+    const base = beltTypes[type];
+    const south = hemisphere === 's';
+    const short = south && type === 'trade' ? '东南信风' : shortName || base.short;
+    const name = type === 'trade' ? `${short}带` : `${south ? '南半球' : '北半球'}${base.name}`;
+    const windDirection = south ? southernDirections[type] : direction;
+    return {
+      ...base,
+      id: `${hemisphere}-${type}`,
+      from: south ? -end : start,
+      to: south ? -start : end,
+      short,
+      name,
+      direction: windDirection ? `${base.direction}（${windDirection}）` : base.direction,
+    };
+  };
+
+  const belts = [
+    ...northernBands.map((band) => makeBelt(band, 's')).reverse(),
+    { ...beltTypes['eq-low'], id: 'eq-low', from: -8.5, to: 8.5 },
+    ...northernBands.map((band) => makeBelt(band, 'n')),
+  ];
+
+  const rangeAt = (belt, month) => [shiftLatitude(belt.from, month), shiftLatitude(belt.to, month)];
+
+  function bandAt(latitude, month) {
+    return belts.find((belt) => {
+      const [start, end] = rangeAt(belt, month);
+      return latitude >= start && (latitude < end || (end === 90 && latitude === 90));
+    });
+  }
+
+  window.climateTeachingModel = { shiftLatitude, bandAt };
+
+  const climates = [
+    { id: 'rainforest', name: '热带雨林气候', short: '热带雨林', control: '常年控制', range: '赤道附近', example: '亚马孙平原', latitude: 0, observer: 'equator', belts: ['eq-low'], zones: [['inland', -5, 5]], chain: ['赤道低压带', '暖湿空气辐合上升', '终年高温多雨'], landscape: '充足水热支持全年生长，形成高大茂密、层次丰富的热带雨林。' },
+    { id: 'savanna', name: '热带草原气候', short: '热带草原', control: '交替控制', range: '多见于热带雨林气候区两侧', example: '塞伦盖蒂、马萨伊马拉', latitude: 12, observer: 'north12', belts: ['eq-low', 'n-trade', 's-trade'], zones: [['inland', 7, 20], ['inland', -20, -7]], chain: ['赤道低压带／低纬信风带', '上升易降雨／向低纬输送时较少雨', '干、湿季分明'], landscape: '草木随干湿季变化。东非的动物跟随雨带与新长出的草往返迁徙。' },
+    { id: 'desert', name: '热带沙漠气候', short: '热带沙漠', control: '常年控制', range: '回归线附近的大陆西部或内陆', example: '撒哈拉沙漠', latitude: 30, observer: 'north30', belts: ['n-sub-high', 's-sub-high', 'n-trade', 's-trade'], zones: [['west', 15, 29], ['west', -29, -15]], chain: ['副热带高压带或偏干的信风', '下沉／水汽不易凝结', '终年炎热干燥'], landscape: '降水少，耐旱植物稀疏，风沙地貌广布。部分大陆西岸还受寒流影响。' },
+    { id: 'mediterranean', name: '地中海气候', short: '地中海', control: '交替控制', range: '南北纬30°—40°大陆西部', example: '地中海沿岸', latitude: 35, observer: 'north35', belts: ['n-sub-high', 's-sub-high', 'n-west', 's-west'], zones: [['west', 30, 40], ['west', -40, -30]], chain: ['夏季副热带高压／冬季盛行西风', '下沉少雨／海洋水汽带来降雨', '夏季炎热干燥，冬季温和多雨'], landscape: '夏季缺水，常见叶片小而硬的常绿灌木和乔木。' },
+    { id: 'oceanic', name: '温带海洋性气候', short: '温带海洋性', control: '常年控制', range: '南北纬40°—60°大陆西岸', example: '欧洲西部', latitude: 50, observer: 'north50', belts: ['n-west', 's-west'], zones: [['west', 41, 60], ['west', -60, -41]], chain: ['盛行西风带', '从海洋持续带来水汽', '冬温夏凉，全年湿润'], landscape: '温和湿润的水热条件有利于温带落叶阔叶林生长。' },
+    { id: 'monsoon', name: '东亚季风气候', short: '东亚季风', control: '海陆热力差异主导', range: '亚洲东部，我国南方的亚热带季风气候为例', example: '我国南方', latitude: 35, belts: [], zones: [['east', 23, 40]], chain: ['陆地与海洋升温、降温速度不同', '冬夏海陆气压差和盛行风向转换', '夏季暖湿，冬季相对干冷'], landscape: '我国南方雨热同期，河网密集，形成常绿阔叶林景观。同纬度附近的撒哈拉则多荒漠。' },
+  ];
+
+  const beltDetail = byId('belt-detail');
+  const climateDetail = byId('climate-detail');
+  const climateTypes = byId('climate-types');
+  const climatePlot = byId('climate-plot');
+  const monsoonPanel = byId('monsoon-panel');
+  let selectedBelt = 'eq-low';
+  let selectedClimate = null;
+  let monsoonMonth = 7;
+
+  function renderBeltDetail() {
+    const belt = belts.find(({ id }) => id === selectedBelt);
+    const [start, end] = rangeAt(belt, Number(slider.value));
+    beltDetail.innerHTML = `<div class="ct-belt-card" data-tone="${belt.style}">
+      <div class="ct-detail-heading"><strong>${belt.name}</strong><span>${slider.value}月示意范围 ${displayLatitude(start)}—${displayLatitude(end)}</span></div>
+      <dl class="ct-attributes"><div><dt>成因</dt><dd>${belt.cause}</dd></div><div><dt>气流方向</dt><dd>${belt.direction}</dd></div><div><dt>典型水热</dt><dd>${belt.thermal}</dd></div></dl>
+      <p>${belt.detail}</p>
+    </div>`;
+  }
+
+  function updateBeltSelection() {
+    chart.querySelectorAll('[data-belt]').forEach((button) => {
+      button.setAttribute('aria-pressed', String(button.dataset.belt === selectedBelt));
+      button.toggleAttribute('data-related', selectedClimate?.belts.includes(button.dataset.belt) || false);
+    });
+    renderBeltDetail();
+  }
+
+  function installBeltChart() {
+    chart.innerHTML = `<div class="ct-belt-track">${[...belts].reverse().map((belt) => `
+      <button type="button" class="ct-band" data-belt="${belt.id}" data-tone="${belt.style}" aria-label="${belt.name}">
+        <span class="ct-band-mark" aria-hidden="true">${belt.style === 'low' ? '↑' : belt.style === 'high' ? '↓' : '→'}</span><span>${belt.short}</span>
+      </button>`).join('')}
+      <span class="ct-solar"><span class="ct-solar-icon" aria-hidden="true">☀</span><span id="solar-marker-label">正午直射点 · 0°</span></span>
+      <span class="ct-observation" aria-hidden="true"></span>
+    </div><div class="ct-belt-ticks" aria-hidden="true">${[90, 60, 30, 0, -30, -60, -90].map((latitude) => `
+      <span style="--position:${axisPosition(latitude)}%">${latitudeLabel(latitude)}</span>`).join('')}</div>`;
+
+    chart.addEventListener('click', (event) => {
+      const button = event.target.closest('[data-belt]');
+      if (!button) return;
+      selectedBelt = button.dataset.belt;
+      updateBeltSelection();
+    });
+  }
+
+  function renderSeason() {
+    const month = Number(slider.value);
+    const latitude = observationPoints[observer.value];
+    const current = bandAt(latitude, month);
+    const southernObserver = latitude < 0;
+    const summerMonth = southernObserver ? 12 : 6;
+    const winterMonth = southernObserver ? 6 : 12;
+
+    byId('month-display').textContent = `${month}月`;
+    const movement = offsetByMonth[month];
+    document.querySelectorAll('[data-solar]').forEach(button => {
+      button.setAttribute('aria-pressed', String(Number(button.dataset.solar) === month));
+    });
+    byId('season-direction').textContent = movement === 0
+      ? '太阳直射赤道附近，带区接近春分、秋分位置。'
+      : `太阳直射点约在${displayLatitude(sunByMonth[month])}，气压带和风带整体偏${movement > 0 ? '北' : '南'}。`;
+    const solarLatitude = sunByMonth[month];
+    chart.style.setProperty('--solar-position', axisPosition(solarLatitude) + '%');
+    byId('solar-marker-label').textContent = '正午直射点 · ' + (solarLatitude === 0 ? '0°（赤道）' : displayLatitude(solarLatitude));
+    chart.style.setProperty('--observer-position', `${axisPosition(latitude)}%`);
+    chart.querySelectorAll('[data-belt]').forEach((button) => {
+      const belt = belts.find(({ id }) => id === button.dataset.belt);
+      const [start, end] = rangeAt(belt, month);
+      button.style.setProperty('--band-span', `${(end - start) / 1.8}%`);
+      button.toggleAttribute('data-current', current.id === belt.id);
+    });
+    byId('controller-readout').innerHTML = `<span>${latitudeLabel(latitude)} · ${month}月</span><strong>${current.name}</strong><span>${current.thermal}</span>`;
+    byId('season-comparison').innerHTML = [summerMonth, winterMonth].map((referenceMonth, index) => {
+      const belt = bandAt(latitude, referenceMonth);
+      const season = latitude === 0 ? `${referenceMonth}月` : `${index === 0 ? '当地夏季' : '当地冬季'} · ${referenceMonth}月`;
+      const flow = belt.style === 'low' ? 'up' : belt.style === 'high' ? 'down' : 'across';
+      const arrow = flow === 'up' ? '↑' : flow === 'down' ? '↓' : '→';
+      return `<div class="season-card"><span>${season}</span><strong>${belt.name}</strong><span>${belt.thermal}</span><div class="air-sample" data-flow="${flow}" aria-hidden="true"><b>${arrow}</b><b>${arrow}</b><b>${arrow}</b></div><p>${belt.direction}</p></div>`;
+    }).join('');
+    renderBeltDetail();
+    renderClimateReference();
+  }
+
+  function renderClimateReference() {
+    const reference = climateDetail.querySelector('[data-reference]');
+    if (!reference || !selectedClimate) return;
+    const month = Number(slider.value);
+    const { latitude } = selectedClimate;
+    reference.textContent = selectedClimate.id === 'monsoon'
+      ? `${month}月 · ${latitudeLabel(latitude)}大陆西岸示意受${bandAt(latitude, month).name}影响`
+      : `${month}月 · ${latitudeLabel(latitude)}示意观察点受${bandAt(latitude, month).name}控制`;
+  }
+
+  function renderClimateDetail() {
+    const climate = selectedClimate;
+    if (!climate) {
+      climateDetail.innerHTML = '<div class="ct-climate-empty"><h3>从气候追溯成因</h3><p>选择一种气候，在模式图上查看分布，再到上方剖面追查影响它的带区。</p></div>';
+      return;
+    }
+
+    const actions = climate.observer ? `<button type="button" data-locate="${climate.observer}">定位 ${latitudeLabel(climate.latitude)}</button><button type="button" data-go-month="6">看6月</button><button type="button" data-go-month="12">看12月</button>` : '';
+    climateDetail.innerHTML = `<div class="ct-climate-card">
+      <div class="ct-detail-heading"><h3>${climate.name}</h3><span>${climate.control}</span></div>
+      <p class="ct-climate-range">${climate.range} · ${climate.example}</p>
+      <ol class="ct-cause-chain">${climate.chain.map((step) => `<li>${step}</li>`).join('')}</ol>
+      <p class="ct-landscape"><strong>自然景观</strong> ${climate.landscape}</p>
+      <p class="ct-climate-reference" data-reference></p>
+      <div class="ct-climate-actions">${actions}<a href="#seasons">回到季节剖面</a></div>
+    </div>`;
+    renderClimateReference();
+  }
+
+  function renderMonsoon() {
+    monsoonPanel.hidden = selectedClimate?.id !== 'monsoon';
+    if (monsoonPanel.hidden) return;
+    const summer = monsoonMonth === 7;
+    const west = bandAt(35, monsoonMonth);
+    monsoonPanel.innerHTML = `<div class="ct-monsoon-card">
+      <div class="ct-detail-heading"><h3>同纬度，东岸为什么不同？</h3><div class="ct-monsoon-controls">
+        <button type="button" data-monsoon-month="1" aria-pressed="${!summer}">1月</button>
+        <button type="button" data-monsoon-month="7" aria-pressed="${summer}">7月</button>
+      </div></div>
+      <div class="ct-monsoon-track" data-summer="${summer}">
+        <div><span>亚洲大陆</span><strong>${summer ? '亚洲低压' : '亚洲高压'}</strong><span>${summer ? '陆地升温快' : '陆地降温快'}</span></div>
+        <div class="ct-monsoon-arrow"><span aria-hidden="true">${summer ? '←' : '→'}</span><strong>${summer ? '向陆 · 暖湿' : '向海 · 干冷'}</strong></div>
+        <div><span>北太平洋</span><strong>${summer ? '北太平洋副热带高压' : '阿留申低压'}</strong><span>${summer ? '海上气压相对较高' : '海上气压相对较低'}</span></div>
+      </div>
+      <p>在35°N的大陆西岸示意区，${monsoonMonth}月主要受${west.name}影响。东亚大陆东岸的冬夏风向转换由海陆热力差异主导。</p>
+    </div>`;
+  }
+
+  function installClimatePlot() {
+    const lanes = { west: '大陆西岸', inland: '大陆内陆', east: '大陆东岸' };
+    const tones = ['#d9eee5', '#f5e6b8', '#f2d7b6', '#f6dfcb', '#dce8f1', '#e4e1f1'];
+    climatePlot.innerHTML = `<div class="ct-plot-headings" aria-hidden="true">${Object.values(lanes).map((lane) => `<span>${lane}</span>`).join('')}</div>
+      <div class="ct-plot-body">
+        <div class="ct-plot-axis" aria-hidden="true">${[60, 30, 0, -30, -60].map((latitude) => `
+          <span style="--position:${(66 - latitude) / 1.32}%">${latitudeLabel(latitude)}</span>`).join('')}</div>
+        ${Object.entries(lanes).map(([lane, title]) => `<div class="ct-plot-lane" aria-label="${title}">${climates.flatMap((climate, index) => climate.zones
+          .filter(([zoneLane]) => zoneLane === lane)
+          .map(([, south, north]) => `<button type="button" class="ct-plot-cell" data-climate="${climate.id}" aria-pressed="false" aria-label="${title}，${climate.name}，${latitudeLabel(south)}至${latitudeLabel(north)}示意区" style="--top:${(66 - north) / 1.32}%;--span:${(north - south) / 1.32}%;--tone:${tones[index]}">${climate.short}</button>`)).join('')}</div>`).join('')}
+      </div>`;
+    climateTypes.innerHTML = climates.map((climate, index) => `<button type="button" data-climate="${climate.id}" aria-pressed="false" style="--tone:${tones[index]}"><span aria-hidden="true"></span>${climate.name}</button>`).join('');
+  }
+
+  function chooseClimate(button) {
+    selectedClimate = climates.find(({ id }) => id === button.dataset.climate);
+    [climatePlot, climateTypes].forEach((container) => container.querySelectorAll('[data-climate]').forEach((item) => {
+      item.setAttribute('aria-pressed', String(item.dataset.climate === selectedClimate.id));
+    }));
+    updateBeltSelection();
+    renderClimateDetail();
+    renderMonsoon();
+  }
+
+  [climatePlot, climateTypes].forEach((container) => container.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-climate]');
+    if (button) chooseClimate(button);
+  }));
+
+  climateDetail.addEventListener('click', (event) => {
+    const monthButton = event.target.closest('[data-go-month]');
+    const locateButton = event.target.closest('[data-locate]');
+    if (!monthButton && !locateButton) return;
+    if (monthButton) slider.value = monthButton.dataset.goMonth;
+    if (locateButton) {
+      observer.value = locateButton.dataset.locate;
+      byId('seasons')?.scrollIntoView({ block: 'nearest' });
+      observer.focus({ preventScroll: true });
+    }
+    renderSeason();
+  });
+
+  monsoonPanel.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-monsoon-month]');
+    if (!button) return;
+    monsoonMonth = Number(button.dataset.monsoonMonth);
+    renderMonsoon();
+    monsoonPanel.querySelector(`[data-monsoon-month="${monsoonMonth}"]`).focus({ preventScroll: true });
+  });
+
+  document.querySelectorAll('[data-solar]').forEach(button => {
+    button.addEventListener('click', () => {
+      slider.value = button.dataset.solar;
+      slider.dispatchEvent(new Event('input'));
+    });
+  });
+  const motion = byId('season-motion');
+  const comparison = byId('season-comparison');
+  motion.addEventListener('click', () => {
+    const playing = comparison.toggleAttribute('data-playing');
+    motion.setAttribute('aria-pressed', String(playing));
+    motion.textContent = playing ? '暂停气流' : '播放气流';
+  });
+  slider.addEventListener('input', renderSeason);
+  observer.addEventListener('change', renderSeason);
+  installBeltChart();
+  installClimatePlot();
+  updateBeltSelection();
+  renderSeason();
+  renderClimateDetail();
+  renderMonsoon();
+})();
+
+  </script>
+</body>
+</html>
+
